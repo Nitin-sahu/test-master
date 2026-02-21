@@ -1,0 +1,61 @@
+Project Overview:
+Build a "Virtual HR + ATS Platform" foundation for Salarite. The system allows an Employer to assign tasks and a Virtual HR to execute them and schedule interviews, with real-time updates for the Employer. 
+
+
+Tech Stack Requirements: 
+
+Backend: Python (FastAPI).
+
+Frontend: React (Basic Dashboard UI).
+
+Database: SQLite.
+
+Real-time: Auto-refresh or WebSockets.
+
+Deployment Target: Render / Railway.
+
+Feature Requirements & Logic
+1. Data Models (SQLite)
+
+Tasks: ID, Title, Priority (Low/Medium/High), Status (Pending, In Progress, Completed), Assigned To, Created At, Completed At. 
+
+
+Interviews: ID, Candidate Name, Date & Time, Mode (Voice Call, Video Call, Chat), Internal Room URL. 
++1
+
+2. Mandatory Screens & Workflows
+Employer Dashboard:
+
+Form to create and assign tasks. 
+
+Live Task Summary cards and an Activity Feed showing real-time updates (e.g., "Virtual HR started Task X"). 
+
+Virtual HR Dashboard:
+
+View assigned tasks. 
+
+Update status to "In Progress" or "Completed" (backend must auto-timestamp completion). 
+
+Interview Module:
+
+Virtual HR schedules interviews. 
+
+
+Inbuilt Calling Placeholder: Must generate internal URLs like /call-room/{id} (No external links). 
+
+Implementation Instructions
+Backend (FastAPI):
+
+Create REST endpoints for CRUD operations on Tasks and Interviews.
+
+Implement a simple WebSocket or polling endpoint for the Employer's Activity Feed.
+
+Ensure the "Completed At" field is set automatically by the server when a task status changes to "Completed". 
+
+Frontend (React):
+
+Create two main views: /employer and /virtual-hr.
+
+Use a clean, functional UI (Tailwind CSS preferred for speed).
+
+The Employer view must reactively update when the Virtual HR performs an action.

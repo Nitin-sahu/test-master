@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual HR Dashboard - Salarite</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">Salarite</a>
+      <div class="nav-links">
+        <a href="/employer">Employer</a>
+        <a href="/virtual-hr">Virtual HR</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Virtual HR Dashboard</h1>
+    <p>View assigned tasks, update status, and schedule interviews.</p>
+  </section>
+
+  <main class="container">
+    <div class="grid grid-2">
+      <div>
+        <h2 class="section-title">My Assigned Tasks</h2>
+        <div class="form-group" style="max-width: 300px; margin-bottom: 1rem;">
+          <label for="filter-assignee">Filter by assignee</label>
+          <input type="text" id="filter-assignee" placeholder="e.g. Virtual HR">
+        </div>
+        <div id="tasks-list"></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="section-title">Schedule Interview</h2>
+          <form id="interview-form">
+            <div class="form-group">
+              <label for="candidate_name">Candidate Name</label>
+              <input type="text" id="candidate_name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="date_time">Date & Time</label>
+              <input type="datetime-local" id="date_time" required>
+            </div>
+            <div class="form-group">
+              <label for="mode">Mode</label>
+              <select id="mode">
+                <option value="Voice Call">Voice Call</option>
+                <option value="Video Call">Video Call</option>
+                <option value="Chat">Chat</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Schedule Interview</button>
+          </form>
+        </div>
+
+        <h2 class="section-title">Scheduled Interviews</h2>
+        <div id="interviews-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/virtual-hr.js"></script>
+</body>
+</html>
